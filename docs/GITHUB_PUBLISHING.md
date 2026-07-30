@@ -6,18 +6,20 @@ Do not send anyone your GitHub password, personal access token, two-factor code,
 SSH private key, or recovery codes. Authentication should happen only in
 GitHub's own sign-in page or through the official GitHub CLI.
 
-## Before publishing
+## Before publishing a fork or modified version
 
 1. Confirm all records are synthetic.
 2. Run `git status` and inspect every file.
 3. Run the tests: `.venv/bin/python -m pytest -q`.
 4. Verify `.env`, `.venv/`, caches, and macOS metadata are ignored.
-5. Add final screenshots to an `assets/` directory.
-6. Replace the screenshot placeholders in the README.
+5. Update screenshots when the interface changes materially.
+6. Review the README and documentation for outdated instructions.
 
 ## Option A: GitHub CLI
 
-Install the official GitHub CLI if it is not already available:
+Install the official GitHub CLI by following
+[GitHub's installation instructions](https://github.com/cli/cli#installation).
+For example, on macOS with Homebrew:
 
 ```bash
 brew install gh
@@ -37,7 +39,7 @@ Commit and publish:
 ```bash
 git add .
 git commit -m "Build experiment operations control tower"
-gh repo create experiment-operations-control-tower --public --source=. --remote=origin --push
+gh repo create YOUR_REPOSITORY_NAME --public --source=. --remote=origin --push
 ```
 
 ## Option B: GitHub website
@@ -66,4 +68,3 @@ git push -u origin main
 - Enable GitHub's secret scanning if available.
 - Pin the repository to your GitHub profile.
 - Link the repository from your CV only after verifying the public page.
-

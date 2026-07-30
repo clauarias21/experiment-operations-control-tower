@@ -10,7 +10,7 @@ Use one row per customer project. Column names are case-sensitive.
 | `target` | Target antigen; may be blank when not required | `EGFR` |
 | `sequence_count` | Positive number of protein sequences | `96` |
 | `status` | Lifecycle status listed below | `WaitingForMaterials` |
-| `owner` | Accountable internal owner | `Claudia` |
+| `owner` | Accountable internal owner | `Riley` |
 | `submission_date` | Project submission date | `2026-07-08` |
 | `promised_date` | Expected result-delivery date | `2026-08-03` |
 | `quote_status` | Commercial approval state | `Confirmed` |
@@ -54,4 +54,3 @@ The application rejects duplicate or blank project IDs, unsupported statuses,
 unsupported experiment types, invalid required dates, and non-positive sequence
 counts. Operational inconsistencies are shown as risks instead of blocking the
 dashboard.
-

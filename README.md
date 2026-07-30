@@ -21,23 +21,46 @@ Automated experiments still create operational handoffs: customer confirmation, 
 - Synthetic biotechnology project data
 - Automated tests with no API key or paid service
 
-## Run locally
+## Quick start
+
+### Requirements
+
+- Python 3.11 or newer
+- Git
+
+Clone the repository and enter the project folder:
+
+```bash
+git clone https://github.com/clauarias21/experiment-operations-control-tower.git
+cd experiment-operations-control-tower
+```
+
+### macOS or Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Then open the local address printed in Terminal, normally
-`http://localhost:8501`. Keep Terminal open while using the app and press
-`Control+C` when you want to stop it.
+### Windows PowerShell
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local address printed in the terminal, normally
+`http://localhost:8501`. Keep the terminal open while using the app. Press
+`Control+C` to stop it.
 
 Run tests:
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
 ## Project structure
@@ -51,6 +74,7 @@ tests/test_operations.py     Deterministic business-logic tests
 docs/USER_GUIDE.md           How to use every screen
 docs/DATA_DICTIONARY.md      Accepted CSV fields and values
 docs/GITHUB_PUBLISHING.md    Safe publishing walkthrough
+assets/                      README screenshots
 ```
 
 ## Risk rules
@@ -80,12 +104,17 @@ These are illustrative local interfaces, not deployed endpoints.
 
 ## Screenshots
 
-Add final screenshots here after running the app:
+### Control-tower overview
 
-- Control-tower overview
-- Prioritized action queue
-- Customer onboarding
-- Supplier and materials view
+![Control-tower overview with lifecycle journey and operational KPIs](assets/control-tower-overview.png)
+
+### Lifecycle distribution
+
+![Color-grouped lifecycle distribution chart](assets/lifecycle-distribution.png)
+
+### Upcoming deliveries
+
+![Upcoming promised deliveries with status, priority, owner, and next action](assets/upcoming-deliveries.png)
 
 ## Manual verification checklist
 

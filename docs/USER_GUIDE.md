@@ -2,16 +2,42 @@
 
 ## 1. Start the application
 
-Open Terminal and run:
+### Requirements
+
+- Python 3.11 or newer
+- Git
+
+Download the project by opening a terminal and running:
 
 ```bash
-cd "/Users/claudiaariascoquil/Documents/Codex/2026-07-29/referenced-chatgpt-conversation-this-is-untrusted/adaptyv-lab-logistics-control-tower"
-source .venv/bin/activate
-streamlit run app.py
+git clone https://github.com/clauarias21/experiment-operations-control-tower.git
+cd experiment-operations-control-tower
 ```
 
-Open the local URL shown in Terminal. The app uses the included synthetic
-dataset until you upload another CSV.
+On macOS or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+On Windows PowerShell:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL shown in the terminal, normally
+`http://localhost:8501`. Keep the terminal open while using the application.
+The app uses the included synthetic dataset until you upload another CSV.
+
+If the browser does not open automatically, copy the local URL from the
+terminal into any modern browser.
 
 ## 2. Control tower
 
@@ -93,4 +119,37 @@ Downloads remain on your computer and are not uploaded by the application.
 
 ## 10. Stop the application
 
-Return to the Terminal window running Streamlit and press `Control+C`.
+Return to the terminal window running Streamlit and press `Control+C`.
+
+## 11. Troubleshooting
+
+### `python` or `py` is not recognized
+
+Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/)
+and reopen the terminal.
+
+### The local page cannot be reached
+
+Confirm that the Streamlit command is still running. Closing the terminal stops
+the local server. Restart the application using the command for your operating
+system above.
+
+### Port 8501 is already in use
+
+Choose another port:
+
+```bash
+python -m streamlit run app.py --server.port 8502
+```
+
+Then open `http://localhost:8502`.
+
+### Package installation fails
+
+Confirm that the virtual environment is active, then upgrade the installer and
+retry:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
